@@ -500,8 +500,8 @@ body {
 
 .map-view__paper {
   position: relative;
-  width: min(72vw, 56rem, 105vh);
-  max-height: 74vh;
+  width: min(82vw, 64rem, 120vh);
+  max-height: 82vh;
   aspect-ratio: 696 / 480;
   filter: drop-shadow(0 12px 24px rgba(32, 12, 20, 0.25));
 }
@@ -515,16 +515,16 @@ body {
 
 .map-view__writing {
   position: absolute;
-  inset: 12% 11%;
+  inset: 10% 9%;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: clamp(0.5rem, 2vh, 1.25rem);
-  overflow: auto;
-  padding: 0.5rem;
+  gap: clamp(0.35rem, 1.2vh, 0.75rem);
+  overflow: hidden;
+  padding: 0.25rem;
   color: #543c30;
   font-size: clamp(1rem, 2.2vw, 2rem);
-  line-height: 1.4;
+  line-height: 1.25;
   text-align: center;
 }
 
@@ -533,7 +533,8 @@ body {
 }
 
 .map-view__emphasis {
-  font-size: clamp(1.5rem, 3.5vw, 3.25rem);
+  white-space: nowrap;
+  font-size: clamp(1.25rem, 2.5vw, 2.25rem);
   font-style: italic;
   font-weight: 700;
   line-height: 1.1;
@@ -1003,17 +1004,19 @@ body {
     inset: 11% 8%;
     gap: 0.45rem;
     padding: 0.25rem;
-    font-size: clamp(0.8rem, 3.2vw, 1.25rem);
+    overflow: hidden;
+    font-size: clamp(0.8rem, 3vw, 1.15rem);
   }
 
   .map-view__emphasis {
-    font-size: clamp(1rem, 4vw, 1.6rem);
+    white-space: nowrap;
+    font-size: clamp(0.9rem, 3.2vw, 1.35rem);
   }
 
   .map-view__poem {
-    margin-top: 0.75rem;
-    font-size: clamp(0.9rem, 3vw, 1.25rem);
-    line-height: 1.15;
+    margin-top: 0.5rem;
+    font-size: clamp(0.75rem, 2.7vw, 1.05rem);
+    line-height: 1.1;
   }
 
   .topchest,
