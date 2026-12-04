@@ -541,8 +541,8 @@ body {
 
 .map-view__poem {
   margin-top: clamp(1rem, 2.5vh, 2rem);
-  font-size: clamp(1.2rem, 2.35vw, 2.25rem);
-  line-height: 1.18;
+  font-size: clamp(1rem, 1.65vw, 1.45rem);
+  line-height: 1.15;
 }
 
 .map-view__signature {
@@ -1012,7 +1012,7 @@ body {
 
   .map-view__poem {
     margin-top: 0.75rem;
-    font-size: clamp(1rem, 3.6vw, 1.45rem);
+    font-size: clamp(0.9rem, 3vw, 1.25rem);
     line-height: 1.15;
   }
 
