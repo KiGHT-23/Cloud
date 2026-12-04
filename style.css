@@ -500,8 +500,8 @@ body {
 
 .map-view__paper {
   position: relative;
-  width: min(94vw, 100rem, 130.5vh);
-  max-height: 90vh;
+  width: min(72vw, 56rem, 105vh);
+  max-height: 74vh;
   aspect-ratio: 696 / 480;
   filter: drop-shadow(0 12px 24px rgba(32, 12, 20, 0.25));
 }
