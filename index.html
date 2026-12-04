@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Special Surprise | 12.12.05</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="shortcut icon" href="media/icon-removebg-preview.png" type="image/x-icon" />
+  </head>
+  <body>
+
+    <div
+        id="tablet-notice"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tablet-notice-title"
+        hidden
+    >
+        <div class="tablet-notice__panel">
+            <img src="media/cat3.jpg" alt="Cat" />
+            <h1 id="tablet-notice-title">For better Visuals, Please use a tablet</h1>
+        </div>
+    </div>
+
+    <!-- Window Message -->
+    <div id="game-stage" inert>
+        <div class="instructions">
+            <h1>Find 3 Hidden Items</h1>
+            <p>Look around the chests to find all three hidden items!</p>
+
+            <div class="score">
+                <p>Found: <span id="ctr" aria-live="polite">0</span>/3 items</p>
+            </div>
+        </div>
+
+    <div class="spots">
+        <div class="topchest">
+             <img src="media/chest.png" alt="Chest" class="chest" />
+             <img src="media/chest.png" alt="Chest" class="chest" />
+             <img src="media/chest.png" alt="Chest" class="chest" />
+             <img src="media/chest.png" alt="Chest" class="chest" />
+             <img src="media/chest.png" alt="Chest" class="chest" />
+             <img src="media/chest.png" alt="Chest" class="chest" />
+        </div>
+        <div class="bottomchest">
+             <img src="media/chest.png" alt="Chest" class="chest1" />
+             <img src="media/chest.png" alt="Chest" class="chest1" />
+             <img src="media/chest.png" alt="Chest" class="chest1" />
+             <img src="media/chest.png" alt="Chest" class="chest1" />
+             <img src="media/chest.png" alt="Chest" class="chest1" />
+             <img src="media/chest.png" alt="Chest" class="chest1" />   
+        </div>
+    </div>
+    </div>
+
+    <!-- Background Video -->
+    <video autoplay muted loop id="background-video">
+        <source src="media/bg2.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+    </video>
+
+    <!-- Background Audio -->
+    <audio id="background-audio" preload="auto" loop>
+        <source src="media/Subwoofer Lullaby.wav" type="audio/wav" />
+        Your browser does not support the audio element.
+    </audio>
+
+    <audio id="book-audio" preload="none" loop>
+        <source src="media/Love Is.mp3" type="audio/mpeg" />
+    </audio>
+
+    <audio id="chest-open-audio" preload="auto">
+        <source src="media/open-chest.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- Now Playing Notice -->
+    <div id="now-playing-notice" class="now-playing-notice" role="status" aria-live="polite" hidden>
+        <img class="now-playing-notice__cover" src="media/cover.jpg" alt="Cover art for Love Is by The Ridley's" />
+        <div class="now-playing-notice__text">
+            <p class="now-playing-notice__title">Now Playing:</p>
+            <p class="now-playing-notice__song">Love is - The Ridley's</p>
+        </div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <section id="custom-content" aria-label="Found items" hidden>
+        <div
+            id="found-transition"
+            class="found-transition"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="found-transition-title"
+            aria-describedby="found-transition-message"
+            hidden
+        >
+            <img src="media/cat1.jpg" alt="Cat" />
+            <h1 id="found-transition-title">You Found Them</h1>
+            <p id="found-transition-message">Going into the items Please wait...</p>
+        </div>
+
+        <!-- Random -->
+        <div
+            id="book-back-warning"
+            class="found-transition"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="book-back-warning-title"
+            tabindex="-1"
+            hidden
+        >
+            <img src="media/cat4.jpg" alt="Cat" />
+            <h1 id="book-back-warning-title">Pls don't block me<br />after this confession :&lt;</h1>
+        </div>
+
+        <!-- Items Panel -->
+        <div id="items-panel" class="custom-content__panel">
+            <h1>You found them!</h1>
+            <p>Click on them to interact</p>
+            <div class="found-items">
+                <button class="found-item" type="button" data-item="book" aria-label="Book" aria-pressed="false">
+                    <img src="media/book.png" alt="" />
+                </button>
+                <button class="found-item" type="button" data-item="disc" aria-label="Disc" aria-pressed="false">
+                    <img src="media/disc.png" alt="" />
+                </button>
+                <button class="found-item" type="button" data-item="map" aria-label="Map" aria-pressed="false">
+                    <img src="media/map.png" alt="" />
+                </button>
+            </div>
+        </div>
+
+        <!-- Book View -->
+        <div id="book-view" class="item-view" hidden>
+            <button class="item-back-button" type="button">Back to items</button>
+            <div class="letter-artwork">
+                <img class="letter-background" src="media/letter.png" alt="Letter" />
+                <div class="letter-text-area">
+                    <p class="letter-page-text"><span class="letter-opening-line">Just as you found these 3 hidden items, you found the deepest parts of my soul.</span><br /><b><i>To you, Arbemyra Dennise Dominguez… gusto kita.</i></b><br /><br />It was never really expected for me to feel this about you. Thinking back to the first day we met, I honestly thought we’d never be close—just a casual talk and a short conversation. When you said goodbye that night and I bid you farewell, I genuinely thought that would be the last time we’d ever speak.</p>
+                    <p class="letter-page-text" hidden>To be honest with you—and I know I’ve already said this, but I really mean it—I was captured by your eyes. It sparked a curiosity in me: "Who is this lady? She's so pretty. And those damn ocean eyes... I was mesmerized by them."<br /><br />At first I was too shy to start a conversation as I was too busy looking after the group (lmao). But I noticed you were a bit quiet, so I tried talking to you just so you wouldn't feel out of place or something.</p>
+                    <p class="letter-page-text" hidden>And then you mentioned you were hungry—and had a fever, so I asked you out to eat, then I realized it's just us two so I tried to ask others just so because I don't want you to feel awkward or uncomfy at that time—<br /><br />And then came that 150 pesos XD, the real start of everything. I really thought it would be a short convo after you paid me. But then it happened, I started telling stories, and you listened. After that came a private channel, and now, a private server.</p>
+                    <p class="letter-page-text" hidden>It is really peculiar to think that I would be this close to you, to the point where I’m sharing sides of myself no one else has ever heard. As we exchange stories, talk about how we grew up, our lives, perspectives, outlooks, and such— it’s clear we are complete opposites. But both of us would like each other's perspective.et somehow, we still appreciate and understand each other's perspectives.<br/><br/><b><i>And I’m starting to realize,<br/>I’ve come to like you.</i></b></p>
+                    <p class="letter-page-text" hidden>To be honest with you, there are so many things I’ve come to admire about you. It started with your eyes, of course, but it quickly became so much more than that. I admire how genuinely strong and optimistic you are, and how you know your boundaries and actually stand by them. I love how understanding you are, how you patiently listen to my stories—even the boring ones—and honestly, <b>just you simply being you.</b></p>
+                    <p class="letter-page-text" hidden>Anyway, since I know how much you value your boundaries—and because you’ve mentioned, not in these exact words, but along these lines, that you aren't ready for me to know you on a deeper level yet—I completely respect that. Like I said before, I want to earn your trust through hardship, effort, and time, so that when I do get it, it’s fair to say I deserve it. Until then, I’ll wait for the day you give me a chance to know, understand you better.</p>
+                    <p class="letter-page-text" hidden>Now, as this song plays in the background, I want to dedicate it to you. As The Ridley's says, if you ask me what love is and what it's about, to be honest I'm still figuring it out— If I could be candid and tell you the truth, I would like to figure it out with you.<br /><br />Even with all the uncertainties, I know for sure that I like you and want to get to know you better. <br/><br/>Maybe we'll end up together, maybe we won’t. But I’d rather take the chance than live with the regret of never trying.<br/><br/>It’s a risk I’m more than willing to take.</p>
+                    <p class="letter-page-text" hidden>I still have things to say but I would like to talk about it personally, if you'll give me a chance XD but not expecting reciprocation or anything like that, I just want to express what I feel, a mere confession.<br/><br/>I also want to take things slowly as we still have things we need to do and achieve, like you, I want to see you reach all the places you told me you want to visit— Sagada, Batanes, Marinduque, Dingalan, Batangas, and such. And if given the chance, I’d love to support you and be right there by your side as you check them off.<br /><br />— KiGHT ☼</p>
+                </div>
+
+                <!-- Letter Navigation -->
+                <div class="letter-navigation">
+                    <button id="letter-previous" type="button" disabled>Previous</button>
+                    <span id="letter-page-number" aria-live="polite">1 / 8</span>
+                    <button id="letter-next" type="button">Next</button>
+                </div>
+            </div>
+        </div>
+
+        <!--Playlist View-->
+        <div id="disc-view" class="item-view" hidden>
+            <button class="item-back-button" type="button">Back to items</button>
+            <div class="disc-view__content">
+                <h2>I created this playlist for you :) I hope you like it.</h2>
+                <video
+                    id="playlist-cat-video"
+                    class="disc-view__cat-video"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    tabindex="-1"
+                    aria-hidden="true"
+                >
+                    <source src="media/dancing-cat.mp4" type="video/mp4" />
+                </video>
+                <a
+                    class="disc-view__open-link"
+                    href="https://open.spotify.com/playlist/6tayWK5ArXSmktdthGxm0s?utm_source=generator&amp;si=a03180f5763446ab"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Open the playlist on Spotify"
+                >
+                    <img src="media/scode.png" alt="Open the playlist on Spotify" />
+                </a>
+            </div>
+        </div>
+
+        <!--Poem View-->
+        <div id="map-view" class="item-view" hidden>
+            <button class="item-back-button" type="button">Back to items</button>
+            <div class="map-view__paper">
+                <img class="map-view__background" src="media/mapbg.png" alt="Blank parchment" />
+                <div class="map-view__writing">
+                    <p class="map-view__opening"><strong>Sa FILIPINO sinasabi nating, “Gusto kita…”</strong></p>
+                    <p class="map-view__emphasis">Pero sa TULA sinasabi nating</p>
+                    <p class="map-view__poem">
+                        Katulad ng kantang paulit-ulit kong pinapakinggan sa umaga,<br />
+                        ‘Yung panalangin na palaging ibinubulong kay Bathala,<br />
+                        At kung may pagkakataon upang masabi itong nadarama,<br />
+                        Hindi ako mahihiyang amining may hangarin akong ibigin ka,<br />
+                        At mapagbigyan mo sana.<br /><br/>
+                        Alam ko masyado pang mabilis, masyado pang maaga,<br />
+                        Kahit alam kong hindi pa handa,<br />
+                        Sisiguraduhin kong na andito lamang ako,<br />
+                        Hanggang sa dumating ang panahon na luminya ang mga tala,<br />
+                        Hihintayin kita hangga’t gusto ko,<br />
+                        Hangga’t gusto kita.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div id="item-notice" class="item-notice" role="status" aria-live="polite" hidden>
+            Click the book first.
+        </div>
+    </section>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+    <!-- Footer -->
+    <footer class="site-credit">Created by me (KiGHT) 2026</footer>
+
+  </body>
+</html>
+
